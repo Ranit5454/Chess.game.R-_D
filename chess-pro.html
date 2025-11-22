@@ -1,0 +1,1408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chess Pro - Login & Play</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #0f172a;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(59, 130, 246, 0.15), transparent 40%),
+                radial-gradient(circle at 80% 70%, rgba(168, 85, 247, 0.15), transparent 40%),
+                radial-gradient(circle at 50% 50%, rgba(16, 185, 129, 0.1), transparent 50%);
+            pointer-events: none;
+            animation: gradientShift 15s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1400px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Login Screen */
+        .login-screen {
+            background: linear-gradient(135deg, rgba(30, 41, 59, 0.95), rgba(15, 23, 42, 0.95));
+            border-radius: 32px;
+            box-shadow: 
+                0 25px 80px rgba(0, 0, 0, 0.5),
+                0 0 0 1px rgba(148, 163, 184, 0.1);
+            padding: 60px;
+            max-width: 450px;
+            margin: 0 auto;
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(148, 163, 184, 0.1);
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .login-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .login-title {
+            font-size: 36px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 50%, #ec4899 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+        }
+
+        .login-subtitle {
+            color: #94a3b8;
+            font-size: 14px;
+            letter-spacing: 1px;
+        }
+
+        .input-group {
+            margin-bottom: 24px;
+        }
+
+        .input-label {
+            display: block;
+            color: #cbd5e1;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            letter-spacing: 0.5px;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 14px 18px;
+            background: rgba(30, 41, 59, 0.6);
+            border: 2px solid rgba(148, 163, 184, 0.2);
+            border-radius: 12px;
+            color: #f1f5f9;
+            font-size: 15px;
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        .input-field:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 14px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            font-family: 'Poppins', sans-serif;
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+            color: white;
+            box-shadow: 0 4px 16px rgba(59, 130, 246, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(59, 130, 246, 0.5);
+        }
+
+        /* Menu Screen */
+        .menu-screen {
+            background: linear-gradient(135deg, rgba(30, 41, 59, 0.95), rgba(15, 23, 42, 0.95));
+            border-radius: 32px;
+            box-shadow: 
+                0 25px 80px rgba(0, 0, 0, 0.5),
+                0 0 0 1px rgba(148, 163, 184, 0.1);
+            padding: 50px;
+            max-width: 500px;
+            margin: 0 auto;
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(148, 163, 184, 0.1);
+        }
+
+        .menu-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .welcome-text {
+            font-size: 24px;
+            color: #cbd5e1;
+            margin-bottom: 10px;
+        }
+
+        .username-display {
+            font-size: 32px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .menu-options {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .menu-btn {
+            padding: 20px 24px;
+            background: linear-gradient(135deg, rgba(51, 65, 85, 0.8), rgba(30, 41, 59, 0.8));
+            border: 2px solid rgba(148, 163, 184, 0.2);
+            border-radius: 16px;
+            color: #f1f5f9;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: left;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .menu-btn:hover {
+            border-color: #3b82f6;
+            box-shadow: 0 0 30px rgba(59, 130, 246, 0.3);
+            transform: translateX(8px);
+        }
+
+        .menu-icon {
+            font-size: 32px;
+        }
+
+        .menu-text {
+            flex: 1;
+        }
+
+        .menu-subtitle {
+            font-size: 12px;
+            color: #94a3b8;
+            font-weight: 500;
+            margin-top: 4px;
+        }
+
+        .logout-btn {
+            margin-top: 24px;
+            padding: 12px;
+            background: rgba(239, 68, 68, 0.1);
+            border: 2px solid rgba(239, 68, 68, 0.3);
+            color: #ef4444;
+        }
+
+        .logout-btn:hover {
+            background: rgba(239, 68, 68, 0.2);
+            border-color: #ef4444;
+            transform: translateX(0);
+        }
+
+        /* Game Panel - (keeping existing styles with additions) */
+        .game-panel {
+            background: linear-gradient(135deg, rgba(30, 41, 59, 0.95), rgba(15, 23, 42, 0.95));
+            border-radius: 32px;
+            box-shadow: 
+                0 25px 80px rgba(0, 0, 0, 0.5),
+                0 0 0 1px rgba(148, 163, 184, 0.1);
+            padding: 40px;
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(148, 163, 184, 0.1);
+        }
+
+        .game-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 28px;
+            padding-bottom: 28px;
+            border-bottom: 2px solid rgba(148, 163, 184, 0.2);
+        }
+
+        .game-title {
+            font-size: 28px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 50%, #ec4899 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 2px;
+        }
+
+        .mode-badge {
+            padding: 8px 16px;
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(139, 92, 246, 0.2));
+            border: 2px solid rgba(59, 130, 246, 0.4);
+            border-radius: 20px;
+            color: #60a5fa;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn-small {
+            padding: 10px 20px;
+            font-size: 13px;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Chessboard styles (keeping existing enhanced styles) */
+        .chessboard {
+            display: grid;
+            grid-template-columns: repeat(8, 1fr);
+            gap: 0;
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            padding: 24px;
+            border-radius: 20px;
+            box-shadow: 
+                0 30px 60px rgba(0, 0, 0, 0.6),
+                inset 0 0 0 10px rgba(148, 163, 184, 0.1),
+                inset 0 0 60px rgba(0, 0, 0, 0.3);
+            border: 2px solid rgba(148, 163, 184, 0.15);
+            margin: 0 auto;
+            width: fit-content;
+        }
+
+        .square {
+            width: 80px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 60px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            user-select: none;
+        }
+
+        .square.light {
+            background: linear-gradient(135deg, #e2e8f0 0%, #cbd5e1 100%);
+        }
+
+        .square.dark {
+            background: linear-gradient(135deg, #475569 0%, #334155 100%);
+        }
+
+        .square:hover {
+            filter: brightness(1.15);
+            box-shadow: inset 0 0 20px rgba(59, 130, 246, 0.2);
+        }
+
+        .square.selected {
+            box-shadow: 
+                inset 0 0 0 4px #3b82f6,
+                0 0 20px rgba(59, 130, 246, 0.5);
+            animation: selectPulse 0.8s ease infinite;
+        }
+
+        @keyframes selectPulse {
+            0%, 100% { 
+                box-shadow: 
+                    inset 0 0 0 4px #3b82f6,
+                    0 0 20px rgba(59, 130, 246, 0.5);
+            }
+            50% { 
+                box-shadow: 
+                    inset 0 0 0 5px #60a5fa,
+                    0 0 30px rgba(96, 165, 250, 0.7);
+            }
+        }
+
+        .square.valid-move::after {
+            content: '';
+            position: absolute;
+            width: 28px;
+            height: 28px;
+            background: rgba(16, 185, 129, 0.4);
+            border-radius: 50%;
+            border: 3px solid #10b981;
+            animation: moveIndicator 1.5s ease infinite;
+            box-shadow: 0 0 20px rgba(16, 185, 129, 0.5);
+        }
+
+        @keyframes moveIndicator {
+            0%, 100% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.3); opacity: 1; }
+        }
+
+        .square.valid-move.has-piece::after {
+            width: 100%;
+            height: 100%;
+            background: rgba(239, 68, 68, 0.25);
+            border: 4px solid #ef4444;
+            border-radius: 0;
+            box-shadow: 
+                inset 0 0 20px rgba(239, 68, 68, 0.3),
+                0 0 30px rgba(239, 68, 68, 0.4);
+        }
+
+        .piece {
+            animation: pieceAppear 0.3s ease;
+            filter: drop-shadow(4px 4px 8px rgba(0, 0, 0, 0.7));
+            transition: transform 0.2s ease;
+            font-weight: 400;
+            line-height: 1;
+        }
+
+        .piece.white-piece {
+            filter: 
+                drop-shadow(5px 5px 10px rgba(0, 0, 0, 0.8))
+                drop-shadow(0 0 10px rgba(255, 255, 255, 0.4))
+                drop-shadow(0 0 20px rgba(255, 255, 255, 0.2));
+            color: #ffffff;
+            -webkit-text-stroke: 2px rgba(200, 200, 200, 0.3);
+            text-stroke: 2px rgba(200, 200, 200, 0.3);
+        }
+
+        .piece.black-piece {
+            filter: 
+                drop-shadow(5px 5px 12px rgba(0, 0, 0, 1))
+                drop-shadow(0 0 8px rgba(0, 0, 0, 0.6));
+            color: #0a0a0a;
+            -webkit-text-stroke: 1.5px rgba(0, 0, 0, 0.5);
+            text-stroke: 1.5px rgba(0, 0, 0, 0.5);
+        }
+
+        .square:hover .piece {
+            transform: scale(1.1) translateY(-2px);
+        }
+
+        .square:hover .piece.white-piece {
+            filter: 
+                drop-shadow(6px 6px 12px rgba(0, 0, 0, 0.9))
+                drop-shadow(0 0 20px rgba(59, 130, 246, 0.6))
+                drop-shadow(0 0 30px rgba(255, 255, 255, 0.3));
+        }
+
+        .square:hover .piece.black-piece {
+            filter: 
+                drop-shadow(6px 6px 12px rgba(0, 0, 0, 1))
+                drop-shadow(0 0 20px rgba(59, 130, 246, 0.6));
+        }
+
+        .square.selected .piece {
+            animation: pieceGlow 1.2s ease infinite;
+        }
+
+        @keyframes pieceGlow {
+            0%, 100% {
+                filter: 
+                    drop-shadow(5px 5px 10px rgba(0, 0, 0, 0.8))
+                    drop-shadow(0 0 25px rgba(59, 130, 246, 1))
+                    drop-shadow(0 0 40px rgba(59, 130, 246, 0.6));
+                transform: scale(1.05);
+            }
+            50% {
+                filter: 
+                    drop-shadow(5px 5px 10px rgba(0, 0, 0, 0.8))
+                    drop-shadow(0 0 35px rgba(96, 165, 250, 1))
+                    drop-shadow(0 0 50px rgba(139, 92, 246, 0.8));
+                transform: scale(1.08);
+            }
+        }
+
+        @keyframes pieceAppear {
+            from {
+                transform: scale(0);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .info-panel {
+            background: linear-gradient(135deg, rgba(30, 41, 59, 0.6), rgba(51, 65, 85, 0.6));
+            padding: 20px;
+            border-radius: 18px;
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+            margin-bottom: 20px;
+        }
+
+        .info-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #f1f5f9;
+            margin-bottom: 12px;
+            letter-spacing: 0.5px;
+        }
+
+        .info-text {
+            color: #cbd5e1;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .puzzle-hint {
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            padding: 12px;
+            border-radius: 8px;
+            color: #10b981;
+            font-size: 13px;
+            margin-top: 12px;
+        }
+
+        .help-section {
+            position: fixed;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: linear-gradient(135deg, rgba(30, 41, 59, 0.98), rgba(15, 23, 42, 0.98));
+            padding: 24px;
+            border-radius: 20px;
+            border: 2px solid rgba(59, 130, 246, 0.3);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            width: 280px;
+            max-height: 80vh;
+            overflow-y: auto;
+            backdrop-filter: blur(20px);
+            z-index: 100;
+        }
+
+        .help-section.collapsed {
+            width: 60px;
+            padding: 16px;
+        }
+
+        .help-section.collapsed .help-content {
+            display: none;
+        }
+
+        .help-toggle {
+            background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 24px;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .help-toggle:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 20px rgba(59, 130, 246, 0.5);
+        }
+
+        .help-title {
+            font-size: 18px;
+            font-weight: 800;
+            color: #f1f5f9;
+            margin-bottom: 16px;
+            text-align: center;
+            background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .help-item {
+            background: rgba(51, 65, 85, 0.6);
+            padding: 12px;
+            border-radius: 10px;
+            margin-bottom: 12px;
+            border: 1px solid rgba(148, 163, 184, 0.2);
+        }
+
+        .help-item-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: #60a5fa;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .help-item-text {
+            font-size: 12px;
+            color: #cbd5e1;
+            line-height: 1.5;
+        }
+
+        .help-icon {
+            font-size: 16px;
+        }
+
+        .help-section::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .help-section::-webkit-scrollbar-track {
+            background: rgba(30, 41, 59, 0.5);
+            border-radius: 3px;
+        }
+
+        .help-section::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+            border-radius: 3px;
+        }
+
+        @media (max-width: 768px) {
+            .login-screen, .menu-screen {
+                padding: 40px 30px;
+            }
+            
+            .square {
+                width: 45px;
+                height: 45px;
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Login Screen -->
+        <div id="loginScreen" class="login-screen">
+            <div class="login-header">
+                <div class="login-icon">♔</div>
+                <h1 class="login-title">CHESS PRO</h1>
+                <p class="login-subtitle">MASTER THE GAME</p>
+            </div>
+            
+            <div class="input-group">
+                <label class="input-label">Username</label>
+                <input type="text" id="usernameInput" class="input-field" placeholder="Enter your username" />
+            </div>
+            
+            <button onclick="login()" class="btn btn-primary">START PLAYING</button>
+        </div>
+
+        <!-- Menu Screen -->
+        <div id="menuScreen" class="menu-screen hidden">
+            <div class="menu-header">
+                <p class="welcome-text">Welcome back,</p>
+                <h2 class="username-display" id="usernameDisplay"></h2>
+            </div>
+
+            <div class="menu-options">
+                <button onclick="startGame('vsPlayer')" class="menu-btn">
+                    <span class="menu-icon">👥</span>
+                    <div class="menu-text">
+                        <div>Play vs Friend</div>
+                        <div class="menu-subtitle">2 Player Local Match</div>
+                    </div>
+                </button>
+
+                <button onclick="startGame('vsAI-easy')" class="menu-btn">
+                    <span class="menu-icon">🤖</span>
+                    <div class="menu-text">
+                        <div>Play vs AI - Easy</div>
+                        <div class="menu-subtitle">Beginner friendly AI opponent</div>
+                    </div>
+                </button>
+
+                <button onclick="startGame('vsAI-normal')" class="menu-btn">
+                    <span class="menu-icon">🎮</span>
+                    <div class="menu-text">
+                        <div>Play vs AI - Normal</div>
+                        <div class="menu-subtitle">Balanced AI challenge</div>
+                    </div>
+                </button>
+
+                <button onclick="startGame('vsAI-hard')" class="menu-btn">
+                    <span class="menu-icon">⚡</span>
+                    <div class="menu-text">
+                        <div>Play vs AI - Hard</div>
+                        <div class="menu-subtitle">Expert AI difficulty</div>
+                    </div>
+                </button>
+
+                <button onclick="startGame('puzzle')" class="menu-btn">
+                    <span class="menu-icon">🧩</span>
+                    <div class="menu-text">
+                        <div>Chess Puzzles</div>
+                        <div class="menu-subtitle">Checkmate in 3 moves</div>
+                    </div>
+                </button>
+
+                <button onclick="logout()" class="menu-btn logout-btn">
+                    <span class="menu-icon">🚪</span>
+                    <div class="menu-text">Logout</div>
+                </button>
+            </div>
+        </div>
+
+        <!-- Game Screen -->
+        <div id="gameScreen" class="game-panel hidden">
+            <div class="game-header">
+                <div>
+                    <h1 class="game-title" id="gameTitle">CHESS PRO</h1>
+                    <span class="mode-badge" id="modeBadge"></span>
+                </div>
+                <div class="header-actions">
+                    <button onclick="backToMenu()" class="btn btn-primary btn-small">Menu</button>
+                    <button onclick="resetGame()" class="btn btn-primary btn-small">New Game</button>
+                </div>
+            </div>
+
+            <div id="puzzleInfo" class="info-panel hidden">
+                <div class="info-title" id="puzzleTitle">Puzzle #1</div>
+                <div class="info-text" id="puzzleDescription">Find checkmate in 3 moves</div>
+                <div class="puzzle-hint" id="puzzleHint">💡 Hint: Look for a forcing check</div>
+            </div>
+
+            <div id="chessboard" class="chessboard"></div>
+        </div>
+
+        <!-- Help Section -->
+        <div id="helpSection" class="help-section hidden collapsed">
+            <button class="help-toggle" onclick="toggleHelp()">💡</button>
+            <div class="help-content">
+                <h3 class="help-title">QUICK HELP</h3>
+                
+                <div class="help-item">
+                    <div class="help-item-title">
+                        <span class="help-icon">🎯</span>
+                        <span>How to Play</span>
+                    </div>
+                    <div class="help-item-text">
+                        Click a piece to select it, then click a highlighted square to move.
+                    </div>
+                </div>
+
+                <div class="help-item">
+                    <div class="help-item-title">
+                        <span class="help-icon">♟️</span>
+                        <span>Piece Movement</span>
+                    </div>
+                    <div class="help-item-text">
+                        • Pawn: Forward 1-2 squares (first move)<br>
+                        • Rook: Straight lines<br>
+                        • Knight: L-shape (2+1 squares)<br>
+                        • Bishop: Diagonals<br>
+                        • Queen: Any direction<br>
+                        • King: One square any direction
+                    </div>
+                </div>
+
+                <div class="help-item">
+                    <div class="help-item-title">
+                        <span class="help-icon">⚔️</span>
+                        <span>Capturing</span>
+                    </div>
+                    <div class="help-item-text">
+                        Move your piece to a square occupied by an opponent's piece to capture it.
+                    </div>
+                </div>
+
+                <div class="help-item">
+                    <div class="help-item-title">
+                        <span class="help-icon">🎮</span>
+                        <span>AI Tips</span>
+                    </div>
+                    <div class="help-item-text">
+                        • Easy: Great for learning<br>
+                        • Normal: Balanced challenge<br>
+                        • Hard: Strategic opponent
+                    </div>
+                </div>
+
+                <div class="help-item">
+                    <div class="help-item-title">
+                        <span class="help-icon">🧩</span>
+                        <span>Puzzle Mode</span>
+                    </div>
+                    <div class="help-item-text">
+                        Find the winning move sequence. Look for checks, forced moves, and checkmate patterns.
+                    </div>
+                </div>
+
+                <div class="help-item">
+                    <div class="help-item-title">
+                        <span class="help-icon">👑</span>
+                        <span>Checkmate</span>
+                    </div>
+                    <div class="help-item-text">
+                        Attack the opponent's king so it cannot escape. This wins the game!
+                    </div>
+                </div>
+
+                <div class="help-item">
+                    <div class="help-item-title">
+                        <span class="help-icon">💪</span>
+                        <span>Strategy Tips</span>
+                    </div>
+                    <div class="help-item-text">
+                        • Control the center<br>
+                        • Develop pieces early<br>
+                        • Protect your king<br>
+                        • Think ahead
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Game State
+        let currentUser = null;
+        let gameMode = null;
+        let aiDifficulty = null;
+        let board = [];
+        let selectedSquare = null;
+        let validMoves = [];
+        let currentTurn = 'white';
+        let gameOver = false;
+        let moveCount = 0;
+
+        // Puzzle data
+        const puzzles = [
+            {
+                name: "Back Rank Mate",
+                description: "White to move - Find checkmate in 3 moves",
+                hint: "The king has no escape squares on the back rank",
+                setup: [
+                    [null, null, null, null, null, 'r', 'k', null],
+                    ['p', 'p', null, null, null, 'p', 'p', 'p'],
+                    [null, null, null, null, null, null, null, null],
+                    [null, null, null, null, null, null, null, null],
+                    [null, null, null, null, null, null, null, null],
+                    [null, null, null, null, null, null, null, null],
+                    ['P', 'P', null, null, null, 'P', 'P', 'P'],
+                    [null, null, null, null, 'R', null, 'K', null]
+                ],
+                solution: 3
+            },
+            {
+                name: "Queen & Rook Combination",
+                description: "White to move - Checkmate in 3 moves",
+                hint: "Coordinate your queen and rook attack",
+                setup: [
+                    [null, null, null, null, 'k', null, null, null],
+                    [null, null, null, null, 'p', 'p', null, null],
+                    [null, null, null, null, null, null, null, null],
+                    [null, null, null, 'Q', null, null, null, null],
+                    [null, null, null, null, null, null, null, null],
+                    [null, null, null, null, null, null, null, null],
+                    ['P', 'P', null, null, null, 'P', 'P', 'P'],
+                    ['R', null, null, null, 'K', null, null, null]
+                ],
+                solution: 3
+            },
+            {
+                name: "Smothered Mate Pattern",
+                description: "White to move - Find the knight checkmate in 3 moves",
+                hint: "The king is trapped by its own pieces",
+                setup: [
+                    [null, null, null, null, null, 'r', 'k', null],
+                    [null, null, null, null, null, 'p', 'p', 'p'],
+                    [null, null, null, null, null, null, 'N', null],
+                    [null, null, null, 'Q', null, null, null, null],
+                    [null, null, null, null, null, null, null, null],
+                    [null, null, null, null, null, null, null, null],
+                    ['P', 'P', null, null, null, 'P', 'P', 'P'],
+                    [null, null, null, null, 'K', null, null, null]
+                ],
+                solution: 3
+            },
+            {
+                name: "Arabian Mate",
+                description: "White to move - Rook and Knight mate in 3 moves",
+                hint: "Use the knight to control escape squares",
+                setup: [
+                    [null, null, null, null, null, null, 'k', null],
+                    [null, null, null, null, null, null, null, null],
+                    [null, null, null, null, null, 'N', null, null],
+                    [null, null, null, null, null, null, null, null],
+                    [null, null, null, null, null, null, null, null],
+                    [null, null, null, null, null, null, null, null],
+                    [null, null, null, null, null, null, null, null],
+                    [null, null, null, null, 'K', null, null, 'R']
+                ],
+                solution: 3
+            },
+            {
+                name: "Bishop & Queen Mate",
+                description: "White to move - Diagonal attack in 3 moves",
+                hint: "Use diagonal pressure to restrict the king",
+                setup: [
+                    ['k', null, null, null, null, null, null, null],
+                    ['p', 'p', null, null, null, null, null, null],
+                    [null, null, null, null, null, null, null, null],
+                    [null, null, 'B', null, null, null, null, null],
+                    [null, null, null, 'Q', null, null, null, null],
+                    [null, null, null, null, null, null, null, null],
+                    ['P', 'P', null, null, null, 'P', 'P', 'P'],
+                    [null, null, null, null, 'K', null, null, null]
+                ],
+                solution: 3
+            },
+            {
+                name: "Double Rook Mate",
+                description: "White to move - Two rooks deliver mate in 3 moves",
+                hint: "Use both rooks to control ranks and files",
+                setup: [
+                    [null, null, null, null, 'k', null, null, null],
+                    [null, null, null, null, null, null, null, null],
+                    [null, null, null, null, null, null, null, null],
+                    [null, null, null, null, null, null, null, null],
+                    [null, null, null, null, null, null, null, null],
+                    [null, null, null, null, null, null, null, null],
+                    [null, null, null, null, null, null, null, null],
+                    ['K', null, null, 'R', null, null, null, 'R']
+                ],
+                solution: 3
+            },
+            {
+                name: "Corner Trap",
+                description: "White to move - Trap the king in the corner in 3 moves",
+                hint: "Force the king to the corner then deliver mate",
+                setup: [
+                    [null, null, null, null, null, null, null, 'k'],
+                    [null, null, null, null, null, null, 'p', 'p'],
+                    [null, null, null, null, null, null, null, null],
+                    [null, null, null, null, null, 'Q', null, null],
+                    [null, null, null, null, null, null, null, null],
+                    [null, null, null, null, null, null, null, null],
+                    ['P', 'P', null, null, null, 'P', null, null],
+                    [null, null, null, null, 'K', null, null, 'R']
+                ],
+                solution: 3
+            },
+            {
+                name: "Queen Sacrifice",
+                description: "White to move - Sacrifice the queen for mate in 3 moves",
+                hint: "Sometimes you must give up material for checkmate",
+                setup: [
+                    [null, null, null, null, null, 'r', 'k', null],
+                    [null, null, null, null, null, 'p', 'b', 'p'],
+                    [null, null, null, null, null, null, 'p', null],
+                    [null, null, null, 'Q', null, null, null, null],
+                    [null, null, null, null, null, null, null, null],
+                    [null, null, 'B', null, null, null, null, null],
+                    ['P', 'P', null, null, null, 'P', 'P', 'P'],
+                    ['R', null, null, null, 'K', null, null, 'R']
+                ],
+                solution: 3
+            },
+            {
+                name: "Anastasia's Mate",
+                description: "White to move - Knight and rook mate in 3 moves",
+                hint: "Knight blocks escape while rook delivers mate",
+                setup: [
+                    [null, null, null, null, null, null, 'k', 'r'],
+                    [null, null, null, null, null, 'p', 'p', 'p'],
+                    [null, null, null, null, null, null, 'N', null],
+                    [null, null, null, null, null, null, null, null],
+                    [null, null, null, null, null, null, null, null],
+                    [null, null, null, null, null, null, null, null],
+                    ['P', 'P', null, null, null, 'P', 'P', 'P'],
+                    [null, null, null, 'R', 'K', null, null, null]
+                ],
+                solution: 3
+            },
+            {
+                name: "Epaulette Mate",
+                description: "White to move - King trapped by its own pieces in 3 moves",
+                hint: "The king's own pieces become a prison",
+                setup: [
+                    [null, null, null, null, 'r', 'k', 'r', null],
+                    [null, null, null, null, 'p', 'p', 'p', null],
+                    [null, null, null, null, null, null, null, null],
+                    [null, null, null, 'Q', null, null, null, null],
+                    [null, null, null, null, null, null, null, null],
+                    [null, null, null, null, null, null, null, null],
+                    ['P', 'P', null, null, null, 'P', 'P', 'P'],
+                    [null, null, null, null, 'K', null, null, 'R']
+                ],
+                solution: 3
+            }
+        ];
+
+        let currentPuzzle = 0;
+        let puzzleMoves = 0;
+
+        const pieces = {
+            'K': '♔', 'Q': '♕', 'R': '♖', 'B': '♗', 'N': '♘', 'P': '♙',
+            'k': '♚', 'q': '♛', 'r': '♜', 'b': '♝', 'n': '♞', 'p': '♟'
+        };
+
+        // Login
+        function login() {
+            const username = document.getElementById('usernameInput').value.trim();
+            if (username) {
+                currentUser = username;
+                document.getElementById('loginScreen').classList.add('hidden');
+                document.getElementById('menuScreen').classList.remove('hidden');
+                document.getElementById('usernameDisplay').textContent = username;
+            } else {
+                alert('Please enter a username');
+            }
+        }
+
+        function logout() {
+            currentUser = null;
+            document.getElementById('menuScreen').classList.add('hidden');
+            document.getElementById('loginScreen').classList.remove('hidden');
+            document.getElementById('usernameInput').value = '';
+        }
+
+        // Start Game
+        function startGame(mode) {
+            gameMode = mode;
+            
+            if (mode.startsWith('vsAI')) {
+                aiDifficulty = mode.split('-')[1];
+                document.getElementById('modeBadge').textContent = `AI - ${aiDifficulty.toUpperCase()}`;
+            } else if (mode === 'puzzle') {
+                document.getElementById('modeBadge').textContent = 'PUZZLE MODE';
+                document.getElementById('puzzleInfo').classList.remove('hidden');
+                loadPuzzle(currentPuzzle);
+            } else {
+                document.getElementById('modeBadge').textContent = '2 PLAYER';
+            }
+
+            document.getElementById('menuScreen').classList.add('hidden');
+            document.getElementById('gameScreen').classList.remove('hidden');
+            document.getElementById('helpSection').classList.remove('hidden');
+
+            if (mode !== 'puzzle') {
+                initBoard();
+            }
+            renderBoard();
+        }
+
+        function backToMenu() {
+            document.getElementById('gameScreen').classList.add('hidden');
+            document.getElementById('menuScreen').classList.remove('hidden');
+            document.getElementById('puzzleInfo').classList.add('hidden');
+            document.getElementById('helpSection').classList.add('hidden');
+            gameMode = null;
+            aiDifficulty = null;
+        }
+
+        function toggleHelp() {
+            const helpSection = document.getElementById('helpSection');
+            helpSection.classList.toggle('collapsed');
+        }
+
+        function resetGame() {
+            if (gameMode === 'puzzle') {
+                loadPuzzle(currentPuzzle);
+            } else {
+                initBoard();
+            }
+            renderBoard();
+        }
+
+        // Initialize Board
+        function initBoard() {
+            board = [
+                ['r', 'n', 'b', 'q', 'k', 'b', 'n', 'r'],
+                ['p', 'p', 'p', 'p', 'p', 'p', 'p', 'p'],
+                [null, null, null, null, null, null, null, null],
+                [null, null, null, null, null, null, null, null],
+                [null, null, null, null, null, null, null, null],
+                [null, null, null, null, null, null, null, null],
+                ['P', 'P', 'P', 'P', 'P', 'P', 'P', 'P'],
+                ['R', 'N', 'B', 'Q', 'K', 'B', 'N', 'R']
+            ];
+            selectedSquare = null;
+            validMoves = [];
+            currentTurn = 'white';
+            gameOver = false;
+            moveCount = 0;
+        }
+
+        function loadPuzzle(index) {
+            const puzzle = puzzles[index];
+            board = puzzle.setup.map(row => [...row]);
+            document.getElementById('puzzleTitle').textContent = `Puzzle ${index + 1}/${puzzles.length}: ${puzzle.name}`;
+            document.getElementById('puzzleDescription').textContent = puzzle.description;
+            document.getElementById('puzzleHint').textContent = '💡 ' + puzzle.hint;
+            selectedSquare = null;
+            validMoves = [];
+            currentTurn = 'white';
+            gameOver = false;
+            puzzleMoves = 0;
+        }
+
+        function isWhite(piece) {
+            return piece === piece.toUpperCase();
+        }
+
+        // AI Move
+        function makeAIMove() {
+            setTimeout(() => {
+                const moves = getAllValidMovesForColor('black');
+                if (moves.length === 0) return;
+
+                let selectedMove;
+                
+                if (aiDifficulty === 'easy') {
+                    // Easy: Random move
+                    selectedMove = moves[Math.floor(Math.random() * moves.length)];
+                } else if (aiDifficulty === 'normal') {
+                    // Normal: Prefer captures, some strategy
+                    const captureMoves = moves.filter(m => board[m.to[0]][m.to[1]] !== null);
+                    if (captureMoves.length > 0 && Math.random() > 0.3) {
+                        selectedMove = captureMoves[Math.floor(Math.random() * captureMoves.length)];
+                    } else {
+                        selectedMove = moves[Math.floor(Math.random() * moves.length)];
+                    }
+                } else {
+                    // Hard: Evaluate positions
+                    selectedMove = getBestMove(moves);
+                }
+
+                const [fromRow, fromCol] = selectedMove.from;
+                const [toRow, toCol] = selectedMove.to;
+                movePiece(fromRow, fromCol, toRow, toCol);
+            }, 500);
+        }
+
+        function getAllValidMovesForColor(color) {
+            const moves = [];
+            for (let r = 0; r < 8; r++) {
+                for (let c = 0; c < 8; c++) {
+                    const piece = board[r][c];
+                    if (piece && ((color === 'white' && isWhite(piece)) || (color === 'black' && !isWhite(piece)))) {
+                        const pieceMoves = getValidMoves(r, c, piece);
+                        pieceMoves.forEach(([tr, tc]) => {
+                            moves.push({ from: [r, c], to: [tr, tc], piece });
+                        });
+                    }
+                }
+            }
+            return moves;
+        }
+
+        function getBestMove(moves) {
+            let bestScore = -Infinity;
+            let bestMove = moves[0];
+
+            const pieceValues = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 100 };
+
+            for (const move of moves) {
+                let score = Math.random() * 2;
+                const targetPiece = board[move.to[0]][move.to[1]];
+                
+                if (targetPiece) {
+                    score += pieceValues[targetPiece.toLowerCase()] * 10;
+                }
+
+                // Prefer center control
+                if (move.to[0] >= 3 && move.to[0] <= 4 && move.to[1] >= 3 && move.to[1] <= 4) {
+                    score += 5;
+                }
+
+                if (score > bestScore) {
+                    bestScore = score;
+                    bestMove = move;
+                }
+            }
+
+            return bestMove;
+        }
+
+        // Valid Moves
+        function getValidMoves(row, col, piece) {
+            const moves = [];
+            const pieceColor = isWhite(piece);
+            const type = piece.toLowerCase();
+
+            const addMove = (r, c) => {
+                if (r < 0 || r > 7 || c < 0 || c > 7) return false;
+                const target = board[r][c];
+                if (!target) {
+                    moves.push([r, c]);
+                    return true;
+                }
+                if (isWhite(target) !== pieceColor) {
+                    moves.push([r, c]);
+                }
+                return false;
+            };
+
+            const addDirection = (dr, dc, limit = 8) => {
+                for (let i = 1; i < limit; i++) {
+                    if (!addMove(row + dr * i, col + dc * i)) break;
+                }
+            };
+
+            switch (type) {
+                case 'p':
+                    const dir = pieceColor ? -1 : 1;
+                    const startRow = pieceColor ? 6 : 1;
+                    
+                    if (row + dir >= 0 && row + dir <= 7 && !board[row + dir][col]) {
+                        moves.push([row + dir, col]);
+                        if (row === startRow && !board[row + dir * 2][col]) {
+                            moves.push([row + dir * 2, col]);
+                        }
+                    }
+                    
+                    [[row + dir, col - 1], [row + dir, col + 1]].forEach(([r, c]) => {
+                        if (r >= 0 && r <= 7 && c >= 0 && c <= 7) {
+                            const target = board[r][c];
+                            if (target && isWhite(target) !== pieceColor) {
+                                moves.push([r, c]);
+                            }
+                        }
+                    });
+                    break;
+
+                case 'r':
+                    [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(([dr, dc]) => addDirection(dr, dc));
+                    break;
+
+                case 'n':
+                    [[2, 1], [2, -1], [-2, 1], [-2, -1], [1, 2], [1, -2], [-1, 2], [-1, -2]]
+                        .forEach(([dr, dc]) => addMove(row + dr, col + dc));
+                    break;
+
+                case 'b':
+                    [[1, 1], [1, -1], [-1, 1], [-1, -1]].forEach(([dr, dc]) => addDirection(dr, dc));
+                    break;
+
+                case 'q':
+                    [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]]
+                        .forEach(([dr, dc]) => addDirection(dr, dc));
+                    break;
+
+                case 'k':
+                    [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]]
+                        .forEach(([dr, dc]) => addMove(row + dr, col + dc));
+                    break;
+            }
+
+            return moves;
+        }
+
+        // Handle Click
+        function handleSquareClick(row, col) {
+            if (gameOver) return;
+            if (gameMode && gameMode.startsWith('vsAI') && currentTurn === 'black') return;
+
+            if (!selectedSquare) {
+                const piece = board[row][col];
+                if (piece && isWhite(piece) === (currentTurn === 'white')) {
+                    selectedSquare = [row, col];
+                    validMoves = getValidMoves(row, col, piece);
+                    renderBoard();
+                }
+            } else {
+                const [sr, sc] = selectedSquare;
+                const isValidMove = validMoves.some(([r, c]) => r === row && c === col);
+                
+                if (isValidMove) {
+                    movePiece(sr, sc, row, col);
+                } else {
+                    const piece = board[row][col];
+                    if (piece && isWhite(piece) === (currentTurn === 'white')) {
+                        selectedSquare = [row, col];
+                        validMoves = getValidMoves(row, col, piece);
+                        renderBoard();
+                    } else {
+                        selectedSquare = null;
+                        validMoves = [];
+                        renderBoard();
+                    }
+                }
+            }
+        }
+
+        function movePiece(fromRow, fromCol, toRow, toCol) {
+            const piece = board[fromRow][fromCol];
+            board[toRow][toCol] = piece;
+            board[fromRow][fromCol] = null;
+            
+            selectedSquare = null;
+            validMoves = [];
+            moveCount++;
+
+            if (gameMode === 'puzzle') {
+                puzzleMoves++;
+                const puzzle = puzzles[currentPuzzle];
+                
+                if (puzzleMoves >= puzzle.solution * 2) {
+                    const blackKingInCheck = isKingInCheck('black');
+                    if (blackKingInCheck && !hasValidMoves('black')) {
+                        setTimeout(() => {
+                            alert('🎉 Puzzle Solved! Checkmate!');
+                            currentPuzzle = (currentPuzzle + 1) % puzzles.length;
+                            loadPuzzle(currentPuzzle);
+                            renderBoard();
+                        }, 300);
+                        return;
+                    } else {
+                        setTimeout(() => {
+                            alert('❌ Puzzle failed. Try again!');
+                            loadPuzzle(currentPuzzle);
+                            renderBoard();
+                        }, 300);
+                        return;
+                    }
+                }
+            }
+
+            currentTurn = currentTurn === 'white' ? 'black' : 'white';
+            renderBoard();
+
+            // Check for checkmate
+            if (isKingInCheck(currentTurn) && !hasValidMoves(currentTurn)) {
+                gameOver = true;
+                const winner = currentTurn === 'white' ? 'Black' : 'White';
+                setTimeout(() => alert(`Checkmate! ${winner} wins!`), 300);
+                return;
+            }
+
+            if (gameMode && gameMode.startsWith('vsAI') && currentTurn === 'black') {
+                makeAIMove();
+            }
+        }
+
+        function isKingInCheck(color) {
+            let kingPos = null;
+            for (let r = 0; r < 8; r++) {
+                for (let c = 0; c < 8; c++) {
+                    const piece = board[r][c];
+                    if (piece && piece.toLowerCase() === 'k' && isWhite(piece) === (color === 'white')) {
+                        kingPos = [r, c];
+                        break;
+                    }
+                }
+                if (kingPos) break;
+            }
+
+            if (!kingPos) return false;
+
+            for (let r = 0; r < 8; r++) {
+                for (let c = 0; c < 8; c++) {
+                    const piece = board[r][c];
+                    if (piece && isWhite(piece) !== (color === 'white')) {
+                        const moves = getValidMoves(r, c, piece);
+                        if (moves.some(([mr, mc]) => mr === kingPos[0] && mc === kingPos[1])) {
+                            return true;
+                        }
+                    }
+                }
+            }
+            return false;
+        }
+
+        function hasValidMoves(color) {
+            for (let r = 0; r < 8; r++) {
+                for (let c = 0; c < 8; c++) {
+                    const piece = board[r][c];
+                    if (piece && isWhite(piece) === (color === 'white')) {
+                        const moves = getValidMoves(r, c, piece);
+                        if (moves.length > 0) return true;
+                    }
+                }
+            }
+            return false;
+        }
+
+        // Render Board
+        function renderBoard() {
+            const chessboard = document.getElementById('chessboard');
+            chessboard.innerHTML = '';
+            
+            for (let row = 0; row < 8; row++) {
+                for (let col = 0; col < 8; col++) {
+                    const square = document.createElement('div');
+                    square.className = 'square';
+                    square.classList.add((row + col) % 2 === 0 ? 'light' : 'dark');
+                    
+                    if (selectedSquare && selectedSquare[0] === row && selectedSquare[1] === col) {
+                        square.classList.add('selected');
+                    }
+                    
+                    const isValidMove = validMoves.some(([r, c]) => r === row && c === col);
+                    if (isValidMove) {
+                        square.classList.add('valid-move');
+                        if (board[row][col]) {
+                            square.classList.add('has-piece');
+                        }
+                    }
+                    
+                    const piece = board[row][col];
+                    if (piece) {
+                        const pieceSpan = document.createElement('span');
+                        const colorClass = isWhite(piece) ? 'white-piece' : 'black-piece';
+                        pieceSpan.className = `piece ${colorClass}`;
+                        pieceSpan.textContent = pieces[piece];
+                        square.appendChild(pieceSpan);
+                    }
+                    
+                    square.addEventListener('click', () => handleSquareClick(row, col));
+                    chessboard.appendChild(square);
+                }
+            }
+        }
+
+        // Enter key to login
+        document.getElementById('usernameInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                login();
+            }
+        });
+    </script>
+</body>
+</html>
